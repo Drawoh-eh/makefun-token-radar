@@ -1,73 +1,73 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="A snapshot-driven token launch radar with transparent valuation and practical field plans.">
-  <title>Nightwatch — Token launch radar</title>
-  <link rel="stylesheet" href="app.css">
-  <script src="../data.js" defer></script>
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="A snapshot-driven token launch radar with transparent valuation and practical field plans.">
+<title>Nightwatch — Token launch radar</title>
+<link rel="stylesheet" href="app.css">
+<script src="../data.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <a class="brand" href="#radar" aria-label="Nightwatch radar home"><span class="brand-mark">N<span>↗</span></span><span>NIGHTWATCH<small>TOKEN LAUNCH RADAR</small></span></a>
-    <nav aria-label="Main navigation"><a href="#radar" class="nav-current">Radar board</a><a href="#methodology">Methodology <span>↗</span></a></nav>
-    <div class="snapshot-status"><i></i> SEALED SNAPSHOT <time id="snapshot-date">Loading</time></div>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div><div class="eyebrow">LESS NOISE. MORE CONTEXT.</div><h1 id="hero-title">The next launch,<br><span>in focus.</span></h1><p>A ranked view of protocols that record no token.<br>Snapshot-derived value. Practical plans. No launch promises.</p></div>
-      <div class="hero-radar" aria-hidden="true">
-        <svg viewBox="0 0 350 230"><defs><radialGradient id="radar-glow"><stop stop-color="#32dbc4" stop-opacity=".16"/><stop offset="1" stop-color="#32dbc4" stop-opacity="0"/></radialGradient><linearGradient id="radar-sweep"><stop stop-color="#32dbc4" stop-opacity=".01"/><stop offset="1" stop-color="#32dbc4" stop-opacity=".24"/></linearGradient></defs><circle cx="175" cy="117" r="110" fill="url(#radar-glow)"/><g fill="none" stroke="#28444e" stroke-width=".8"><circle cx="175" cy="117" r="98"/><circle cx="175" cy="117" r="72"/><circle cx="175" cy="117" r="46"/><circle cx="175" cy="117" r="20"/><path d="M65 117h220M175 7v220M97 39l156 156M97 195 253 39"/></g><path d="M175 117 267 83A98 98 0 0 0 218 29Z" fill="url(#radar-sweep)"/><path d="m175 117 43-88" stroke="#44e2c4" stroke-width="1.4"/><g fill="#50e8cf"><circle cx="212" cy="70" r="3.2"/><circle cx="117" cy="150" r="2.5"/><circle cx="239" cy="137" r="2.5"/></g><circle cx="212" cy="70" r="8" fill="none" stroke="#50e8cf" opacity=".4"/><circle cx="145" cy="61" r="3" fill="#efbd68"/><circle cx="175" cy="117" r="3" fill="#6d8b96"/><g fill="#65828d" font-family="monospace" font-size="8"><text x="287" y="120">090°</text><text x="165" y="226">180°</text><text x="25" y="120">270°</text></g></svg>
-        <div class="radar-caption"><span class="live-dot"></span> SNAPSHOT SIGNALS / NOT A LIVE FEED</div>
-      </div>
-      <div class="hero-note"><span class="eyebrow">THE LENS</span><p>Value the activity.<br><strong>Question the upside.</strong></p><span>TVL × category multiple<br>× momentum × age</span></div>
-    </section>
-    <section class="stats-strip" id="stats" aria-label="Snapshot statistics"></section>
-    <section id="radar" class="board-section" aria-labelledby="board-title">
-      <div class="section-heading"><div><div class="eyebrow">01 / THE RADAR</div><h2 id="board-title">Opportunity, ordered.</h2></div><div class="board-heading-note"><span class="watch-dot">★</span> Watchlist marks the research floor <span class="divider">/</span> USD values</div></div>
-      <div class="board-shell">
-        <form id="filters" class="filter-bar" role="search">
-          <label class="search-label"><span>Find a protocol</span><div class="search-input"><b aria-hidden="true">⌕</b><input type="search" id="search" placeholder="Name, slug, category, chain…" autocomplete="off"></div></label>
-          <label><span>Category</span><select id="category"><option value="">All categories</option></select></label>
-          <label><span>Network</span><select id="chain"><option value="">All chains</option></select></label>
-          <label><span>Minimum TVL</span><select id="minimum"><option value="0">Any size</option><option value="10000000">$10M+</option><option value="50000000">$50M+</option><option value="100000000">$100M+</option><option value="1000000000">$1B+</option></select></label>
-          <label class="watch-toggle"><input type="checkbox" id="watch"><span>★ Watchlist only</span></label>
-        </form>
-        <div class="results-bar"><span id="result-count" role="status" aria-live="polite">Loading snapshot…</span><div><button type="button" id="reset" class="text-button">Reset filters</button><span class="divider">/</span><span id="sort-label">Rank ↑</span><span class="table-hint">Click a row to investigate ↗</span></div></div>
-        <div class="table-scroll" tabindex="0" aria-label="Ranked protocols, scroll for more rows">
-          <table id="board"><caption class="sr-only">Protocols ranked by modeled implied launch value; sortable numeric columns</caption><thead><tr>
-            <th scope="col" class="rank-cell" aria-sort="ascending"><button data-sort="rank"># <span>↑</span></button></th>
-            <th scope="col">Protocol</th><th scope="col">Category</th><th scope="col">Chains</th>
-            <th scope="col" class="numeric"><button data-sort="tvl">TVL <span>↕</span></button></th>
-            <th scope="col" class="numeric"><button data-sort="change">7d TVL <span>↕</span></button></th>
-            <th scope="col" class="numeric"><button data-sort="age">Age <span>↕</span></button></th>
-            <th scope="col" class="numeric">Multiple</th>
-            <th scope="col" class="numeric value-cell"><button data-sort="value">Implied value <span>↕</span></button></th><th scope="col"><span class="sr-only">Open detail</span></th>
-          </tr></thead><tbody id="board-rows"></tbody></table>
-          <div id="empty-state" class="empty-state" hidden><span>◎</span><h3>No signals in this slice.</h3><p>Try a wider category, a lower TVL threshold, or reset the filters.</p><button type="button" id="empty-reset">Reset filters</button></div>
-        </div>
-        <div class="board-footer"><span><i class="small-dot"></i> No token recorded ≠ no token exists.</span><span>Model estimate · not a forecast <span class="divider">/</span> <a href="#methodology">Inspect the model ↓</a></span></div>
-      </div>
-    </section>
-    <section id="methodology" class="methodology" aria-labelledby="method-title">
-      <div class="section-heading"><div><div class="eyebrow">02 / UNDER THE HOOD</div><h2 id="method-title">A model you can audit.</h2></div><span class="model-version">MODEL 01 · k = 5</span></div>
-      <div class="method-grid"><div>
-        <div class="method-formula">TVL <b>×</b> multiple <b>×</b> momentum <b>×</b> age</div>
-        <ol class="method-steps">
-          <li><h3>The pool is a record, not a claim.</h3><p id="pool-explanation"></p></li>
-          <li><h3>Price from the snapshot's token sample.</h3><p id="sample-explanation"></p></li>
-          <li><h3>Give thin categories less influence.</h3><p>For each category, blend its median with the global median in log space: exp((n × ln(category median) + 5 × ln(global median)) / (n + 5)), clamped to 0.02–3.0×. With k = 5, small samples pull toward the global anchor. Null and unsampled categories use the global median.</p></li>
-          <li><h3>Temper growth. Reward observed history.</h3><p>Momentum = 1 + clamp(7d change, −30%, +50%) / 100 × 0.5; missing change counts as 0. Age = 1 + clamp(days since listing, 0, 1,095) / 1,095 × 0.15. Missing listing dates get no age premium. Listing age is tracking history, not proof of operating age or token-free history.</p></li>
-        </ol>
-      </div><div class="category-panel"><div class="category-panel-title"><h3>Category calibration</h3><span>n = positive MCAP / TVL sample</span></div><div class="category-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col" class="numeric">n</th><th scope="col" class="numeric">Median</th><th scope="col" class="numeric">Shrunk ×</th></tr></thead><tbody id="category-multiples"></tbody></table></div><p>Unsampled categories use the global anchor; “—” means no local median.</p></div></div>
-      <aside class="caveats"><span>READ BEFORE POSITIONING</span><p id="caveat-text"></p><p>Plans describe workflows to verify, not confirmed product availability or eligibility. Capital stays at risk; fee budgets are caps, not live quotes. Skip unavailable products or routes. Activity promises neither a launch nor an airdrop. No live prices, audits, regional restrictions, unlocks or revenue are included.</p></aside>
-    </section>
-  </main>
-  <footer class="site-footer"><span>NIGHTWATCH <b>/</b> SIGNAL OVER SPECULATION.</span><span>Sealed data. Transparent assumptions. Your decision.</span></footer>
-  <dialog id="protocol-detail" aria-labelledby="detail-name"><div class="detail-topbar"><span>PROTOCOL DOSSIER <b id="detail-rank"></b></span><div><button id="copy-link" type="button" class="text-button">Copy view link</button><button id="close-detail" type="button" aria-label="Close protocol details">✕</button></div></div><div id="detail-content"></div></dialog>
-  <noscript>This radar needs JavaScript to render its bundled snapshot and filters.</noscript>
+<header class="masthead">
+<a class="brand" href="#radar" aria-label="Nightwatch radar home"><span class="brand-mark">N<span>↗</span></span><span>NIGHTWATCH<small>TOKEN LAUNCH RADAR</small></span></a>
+<nav aria-label="Main navigation"><a href="#radar" class="nav-current">Radar board</a><a href="#methodology">Methodology <span>↗</span></a></nav>
+<div class="snapshot-status"><i></i> SEALED SNAPSHOT <time id="snapshot-date">Loading</time></div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div><div class="eyebrow">LESS NOISE. MORE CONTEXT.</div><h1 id="hero-title">The next launch,<br><span>in focus.</span></h1><p>A ranked view of protocols that record no token.<br>Snapshot-derived value. Practical plans. No launch promises.</p></div>
+<div class="hero-radar" aria-hidden="true">
+<svg viewBox="0 0 350 230"><defs><radialGradient id="radar-glow"><stop stop-color="#32dbc4" stop-opacity=".16"/><stop offset="1" stop-color="#32dbc4" stop-opacity="0"/></radialGradient><linearGradient id="radar-sweep"><stop stop-color="#32dbc4" stop-opacity=".01"/><stop offset="1" stop-color="#32dbc4" stop-opacity=".24"/></linearGradient></defs><circle cx="175" cy="117" r="110" fill="url(#radar-glow)"/><g fill="none" stroke="#28444e" stroke-width=".8"><circle cx="175" cy="117" r="98"/><circle cx="175" cy="117" r="72"/><circle cx="175" cy="117" r="46"/><circle cx="175" cy="117" r="20"/><path d="M65 117h220M175 7v220M97 39l156 156M97 195 253 39"/></g><path d="M175 117 267 83A98 98 0 0 0 218 29Z" fill="url(#radar-sweep)"/><path d="m175 117 43-88" stroke="#44e2c4" stroke-width="1.4"/><g fill="#50e8cf"><circle cx="212" cy="70" r="3.2"/><circle cx="117" cy="150" r="2.5"/><circle cx="239" cy="137" r="2.5"/></g><circle cx="212" cy="70" r="8" fill="none" stroke="#50e8cf" opacity=".4"/><circle cx="145" cy="61" r="3" fill="#efbd68"/><circle cx="175" cy="117" r="3" fill="#6d8b96"/><g fill="#65828d" font-family="monospace" font-size="8"><text x="287" y="120">090°</text><text x="165" y="226">180°</text><text x="25" y="120">270°</text></g></svg>
+<div class="radar-caption"><span class="live-dot"></span> SNAPSHOT SIGNALS / NOT A LIVE FEED</div>
+</div>
+<div class="hero-note"><span class="eyebrow">THE LENS</span><p>Value the activity.<br><strong>Question the upside.</strong></p><span>TVL × category multiple<br>× momentum × age</span></div>
+</section>
+<section class="stats-strip" id="stats" aria-label="Snapshot statistics"></section>
+<section id="radar" class="board-section" aria-labelledby="board-title">
+<div class="section-heading"><div><div class="eyebrow">01 / THE RADAR</div><h2 id="board-title">Opportunity, ordered.</h2></div><div class="board-heading-note"><span class="watch-dot">★</span> Watchlist marks the research floor <span class="divider">/</span> USD values</div></div>
+<div class="radar-tools"><div role="tablist" aria-label="Token status"><button id="tab-pre" role="tab" aria-controls="board">Pre-token</button><button id="tab-live" role="tab" aria-controls="board">Live token</button></div><div><button id="export-csv">Export CSV ↓</button> <button id="open-palette" aria-label="Open command palette">Commands ⌘ K</button></div></div>
+<div id="pre-controls"><div class="view-choice"><label><input id="show-all" type="checkbox"> <span id="all-label">Show all in one model ranking</span></label><span>Farm targets first · model values preserved</span></div>
+<details id="sandbox"><summary>Model sandbox <span>Explore assumptions ↗</span></summary><div class="sandbox-inputs"><label>Category-multiple scale <output id="ms-output">1.00</output><input id="ms" type="range" min="0.50" max="1.50" step="0.01" value="1"></label><label>Momentum weight <output id="mw-output">0.50</output><input id="mw" type="range" min="0" max="1" step="0.01" value="0.50"></label><label>Age weight <output id="aw-output">0.15</output><input id="aw" type="range" min="0" max="0.30" step="0.01" value="0.15"></label><button id="reset-sandbox">Reset</button></div><p>Defaults reproduce the calibrated model. All pre-token rows re-rank as you move a slider.</p></details></div>
+<p id="sandbox-banner" class="preview-banner" hidden>Sandbox preview — board.json keeps the calibrated model.</p>
+<section id="compare-tray" aria-label="Pinned protocol comparison" hidden></section>
+<div class="board-shell">
+<form id="filters" class="filter-bar" role="search">
+<label class="search-label"><span>Find a protocol</span><div class="search-input"><b aria-hidden="true">⌕</b><input type="search" id="search" placeholder="Name, slug, category, chain…" autocomplete="off"></div></label>
+<label><span>Category</span><select id="category"><option value="">All categories</option></select></label>
+<label><span>Network</span><select id="chain"><option value="">All chains</option></select></label>
+<label><span>Minimum TVL</span><select id="minimum"><option value="0">Any size</option><option value="10000000">$10M+</option><option value="50000000">$50M+</option><option value="100000000">$100M+</option><option value="1000000000">$1B+</option></select></label>
+<label class="watch-toggle"><input type="checkbox" id="watch"><span>★ Watchlist only</span></label>
+</form>
+<div class="results-bar"><span id="result-count" role="status" aria-live="polite">Loading snapshot…</span><div><button type="button" id="reset" class="text-button">Reset filters</button><span class="divider">/</span><span id="sort-label">Rank ↑</span><span class="table-hint">Click a row to investigate ↗</span></div></div>
+<div class="table-scroll" tabindex="0" aria-label="Ranked protocols, scroll for more rows">
+<table id="board"><caption class="sr-only">Protocols ranked by modeled implied launch value; sortable numeric columns</caption><thead><tr></tr></thead><tbody id="board-rows"></tbody></table>
+<div id="empty-state" class="empty-state" hidden><span>◎</span><h3>No signals in this slice.</h3><p>Try a wider category, a lower TVL threshold, or reset the filters.</p><button type="button" id="empty-reset">Reset filters</button></div>
+</div>
+<div class="board-footer"><span><i class="small-dot"></i> No token recorded ≠ no token exists.</span><span>Model estimate · not a forecast <span class="divider">/</span> <a href="#methodology">Inspect the model ↓</a></span></div>
+</div>
+</section>
+<section id="methodology" class="methodology" aria-labelledby="method-title">
+<div class="section-heading"><div><div class="eyebrow">02 / UNDER THE HOOD</div><h2 id="method-title">A model you can audit.</h2></div><span class="model-version">MODEL 02 · k = 5</span></div>
+<div class="method-grid"><div>
+<div class="method-formula">TVL <b>×</b> multiple <b>×</b> momentum <b>×</b> age</div>
+<ol class="method-steps">
+<li><h3>The pool is a record, not a claim.</h3><p id="pool-explanation"></p></li>
+<li><h3>Price from the snapshot's token sample.</h3><p id="sample-explanation"></p></li>
+<li><h3>Give thin categories less influence.</h3><p>For each category, blend its median with the global median in log space: exp((n × ln(category median) + 5 × ln(global median)) / (n + 5)), clamped to 0.02–3.0×. With k = 5, small samples pull toward the global anchor. Null and unsampled categories use the global median.</p></li>
+<li><h3>Temper growth. Reward observed history.</h3><p>Momentum = 1 + clamp(7d change, −30%, +50%) / 100 × 0.5; missing change counts as 0. Age = 1 + clamp(days since listing, 0, 1,095) / 1,095 × 0.15. Missing listing dates get no age premium. Listing age is tracking history, not proof of operating age or token-free history.</p></li>
+<li><h3>Separate farm targets from model coverage.</h3><p>The default farm-target view sets aside Bridge, Canonical Bridge, Cross Chain Bridge, CEX and Stablecoin Wrapper categories, whole-word wrapped, staked, restaked or bridged names, and WBTC. These are poor launch-research headlines; their model values stay in the full ranking. A target label is not proof of eligibility.</p></li>
+<li><h3>Explore without rewriting the model.</h3><p>Sandbox defaults equal the calibrated model. Sliders are exploratory: they re-rank all pre-token rows locally and never change board.json. Model rank remains visible for comparison. Pins and sandbox presets travel with the view link.</p></li>
+</ol>
+</div><div class="category-panel"><div class="category-panel-title"><h3>Category calibration</h3><span>n = positive MCAP / TVL sample</span></div><div class="category-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col" class="numeric">n</th><th scope="col" class="numeric">Median</th><th scope="col" class="numeric">Shrunk ×</th></tr></thead><tbody id="category-multiples"></tbody></table></div><p>Unsampled categories use the global anchor; “—” means no local median.</p></div></div>
+<aside class="caveats"><span>READ BEFORE POSITIONING</span><p id="caveat-text"></p><p>Plans describe workflows to verify, not confirmed product availability or eligibility. Capital stays at risk; fee budgets are caps, not live quotes. Skip unavailable products or routes. Activity promises neither a launch nor an airdrop. No live prices, audits, regional restrictions, unlocks or revenue are included.</p></aside>
+</section>
+</main>
+<footer class="site-footer"><span>NIGHTWATCH <b>/</b> SIGNAL OVER SPECULATION.</span><span>Sealed data. Transparent assumptions. Your decision.</span></footer>
+<dialog id="protocol-detail" aria-labelledby="detail-name"><div class="detail-topbar"><span>PROTOCOL DOSSIER <b id="detail-rank"></b></span><div><button id="copy-link" type="button" class="text-button">Copy view link</button><button id="close-detail" type="button" aria-label="Close protocol details">✕</button></div></div><div id="detail-content"></div></dialog>
+<dialog id="command-palette" aria-labelledby="palette-title"><div class="palette-body"><div class="section-heading"><h2 id="palette-title">Go to a signal or action</h2><button id="close-palette">Esc / Close</button></div><input id="palette-search" type="search" placeholder="Search protocols or commands…" aria-label="Find command" autocomplete="off"><div id="palette-actions"></div></div></dialog>
+<noscript>This radar needs JavaScript to render its bundled snapshot and filters.</noscript>
 </body>
 </html>
