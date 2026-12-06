@@ -141,6 +141,17 @@ playbooks['Uncollateralized Lending'] = [
   ['Review repayments and credit updates every 3 days for 1 month; request exit at the first eligible window if delinquencies rise.', 'Monitor borrower changes weekly for 1 month; do not borrow or loop credit receipts without explicitly supported collateral markets.'],
 ];
 
+playbooks['Indexes'] = [
+  ['Inspect basket constituents, weights and mint/redemption fees over 2 days; buy a 10% test allocation of the index basket through a verified route.'],
+  ['Hold the index basket for 2 weeks; compare constituent weights weekly and rebalance only when drift exceeds 5% and the benefit covers fees.'],
+  ['Track tracking error against the stated index every 7 days for 1 month; reconcile NAV, management fees and secondary-market discounts before adding capital.'],
+];
+playbooks['Interest Rate Derivatives'] = [
+  ['Compare fixed-rate positions and maturity terms over 3 days; allocate at most 10% to a supported fixed-rate position after checking settlement and collateral.'],
+  ['Inspect rate swaps over 1 week; test a small fixed-versus-floating rate swap only if supported, fully collateralized and within your loss limit.'],
+  ['Build a small maturity ladder across two available expiries over 1 month; review rate exposure weekly and retain cash for settlement instead of automatically rolling.'],
+];
+
 const generic: Playbook = [
   ['Inspect the {category} product and permissions for 2 days; identify one supported deposit, purchase or service flow and verify its contract.', 'Compare two supported {category} routes over 3 days; read custody, lockup and redemption terms before choosing the smallest viable action.'],
   ['Test the verified {category} flow with at most 10% of capital over 1 week; keep the receipt and skip it if the minimum exceeds your budget.', 'Execute one small supported {category} action over 7 days; verify settlement and keep 90% of capital uncommitted.'],
