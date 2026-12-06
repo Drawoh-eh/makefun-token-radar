@@ -8,7 +8,7 @@ export interface Protocol {
 export interface Snapshot { as_of: string; floor_usd: number; protocols: Protocol[]; watchlist: string[] }
 export interface CategoryMultiple { category: string; n: number; median: number | null; multiple: number }
 export interface BoardRow extends Protocol {
-  rank: number; implied_value_usd: number; watchlist: boolean; multiple: number; multiple_n: number;
+  headline: boolean; status: string; rank: number; implied_value_usd: number; watchlist: boolean; multiple: number; multiple_n: number;
   category_median: number | null; clamped_change_7d: number; momentum_factor: number;
   age_days: number | null; age_factor: number; unrounded_value: number; farm_steps: string[];
   starting_capital: string; fee_budget: string;
@@ -72,18 +72,24 @@ export function buildRadar(snapshot: Snapshot) {
     const ageFactor = age === null ? 1 : 1 + clamp(age, 0, 1095) / 1095 * 0.15;
     const value = p.tvl_usd * multiple * momentumFactor * ageFactor;
     const plan = buildFarmPlan(p);
-    return { ...p, rank: 0, watchlist: watchlist.has(p.slug), implied_value_usd: Math.round(value),
+    return { ...p, headline: !['Bridge', 'Canonical Bridge', 'Cross Chain Bridge', 'CEX', 'Stablecoin Wrapper'].includes(p.category ?? '') && !/\b(wrapped|staked|restaked|bridged)\b/i.test(p.name) && p.slug !== 'wbtc', status: 'Pre-token', rank: 0, watchlist: watchlist.has(p.slug), implied_value_usd: Math.round(value),
       unrounded_value: value, multiple, multiple_n: anchor?.n ?? 0, category_median: anchor?.median ?? null,
       clamped_change_7d: clampedChange, momentum_factor: momentumFactor, age_days: age, age_factor: ageFactor,
       farm_steps: plan.steps, starting_capital: plan.capital, fee_budget: plan.fees };
   }).sort(byValue);
-  const topSlugs = new Set(scored.slice(0, 250).map(p => p.slug));
-  const board = scored.filter(p => topSlugs.has(p.slug) || watchlist.has(p.slug)).sort(byValue).map((p, i) => ({ ...p, rank: i + 1 }));
+  const board = scored.map((p, i) => ({ ...p, rank: i + 1 }));
+  const liveRows = snapshot.protocols.filter(p => p.gecko_id !== null || p.symbol !== null).map(p => ({
+    slug: p.slug, name: p.name, category: p.category, chains: p.chains, tvl_usd: p.tvl_usd,
+    change_7d: p.change_7d, mcap_usd: p.mcap_usd, symbol: p.symbol,
+    age_days: p.listed_at === null ? null : Math.floor(asOfDay - utcDay(p.listed_at)), status: 'Live token',
+  })).sort((a, b) => (a.mcap_usd === null ? b.mcap_usd === null ? 0 : 1 : b.mcap_usd === null ? -1 : b.mcap_usd - a.mcap_usd) || b.tvl_usd - a.tvl_usd || bySlug(a.slug, b.slug));
   return { board, radar: { asOf: snapshot.as_of, stats: {
     scanned: snapshot.protocols.length, pool: pool.length, boardRows: board.length,
     watchlistCovered: board.filter(p => p.watchlist).length, watchlistTotal: watchlist.size,
+    headlineRows: board.filter(p => p.headline).length, setAsideRows: board.filter(p => !p.headline).length,
+    liveRows: liveRows.length, liveWithMcap: liveRows.filter(p => p.mcap_usd !== null && p.mcap_usd > 0).length,
     tokenSample: sample.length, globalMedian, excluded: snapshot.protocols.length - pool.length,
-  }, categoryMultiples, rows: board } };
+  }, categoryMultiples, rows: board, liveRows } };
 }
 
 export function validateBoard(rows: BoardRow[], snapshot: Snapshot): void {
