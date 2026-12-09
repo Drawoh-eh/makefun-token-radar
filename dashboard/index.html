@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta id="gas-tiers" content="6|Ethereum;3|Bitcoin;1|Tron;.5|Avalanche|EthereumClassic;.3|Arbitrum|Base|Polygon|Optimism|Linea|Scroll|Starknet|zkSync Era|Cardano|Polkadot|Blast|Robinhood Chain|Arc|Katana|Plume Mainnet|Morph|CORE|TAC|Stacks|Citrea|X Layer|Polygon zkEVM;.2|Binance|BSC|Mantle|Litecoin|Doge|Tezos|Celo|Gnosis|OKExChain|Cronos|ZetaChain;.1|Monad|Hyperliquid L1|Sonic|Berachain|TON|Flare|Unichain|Sei|Fantom|EOS|Ink|Hemi|Cosmos|Kava|XDC|World Chain|Pharos|BOB|Plasma|Stable|Klaytn|Tempo|Ronin|Injective|Osmosis|Terra|Flow|Hedera|XRP|Ripple;.05|Solana|Sui|Aptos|Near|Stellar|Algorand">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -50,19 +51,19 @@
 </div>
 </section>
 <section id="methodology" class="methodology" aria-labelledby="method-title">
-<div class="section-heading"><div><div class="eyebrow">02 / UNDER THE HOOD</div><h2 id="method-title">A model you can audit.</h2></div><span class="model-version">MODEL 02 · k = 5</span></div>
+<div class="section-heading"><div><div class="eyebrow">02 / UNDER THE HOOD</div><h2 id="method-title">Audit the model.</h2></div><span class="model-version">MODEL 02 · k = 5</span></div>
 <div class="method-grid"><div>
 <div class="method-formula">TVL <b>×</b> multiple <b>×</b> momentum <b>×</b> age</div>
 <ol class="method-steps">
-<li><h3>The pool is a record, not a claim.</h3><p id="pool-explanation"></p></li>
-<li><h3>Price from the snapshot's token sample.</h3><p id="sample-explanation"></p></li>
-<li><h3>Give thin categories less influence.</h3><p>For each category, blend its median with the global median in log space: exp((n × ln(category median) + 5 × ln(global median)) / (n + 5)), clamped to 0.02–3.0×. With k = 5, small samples pull toward the global anchor. Null and unsampled categories use the global median.</p></li>
-<li><h3>Temper growth. Reward observed history.</h3><p>Momentum = 1 + clamp(7d change, −30%, +50%) / 100 × 0.5; missing change counts as 0. Age = 1 + clamp(days since listing, 0, 1,095) / 1,095 × 0.15. Missing listing dates get no age premium. Listing age is tracking history, not proof of operating age or token-free history.</p></li>
-<li><h3>Separate farm targets from model coverage.</h3><p>The default farm-target view sets aside Bridge, Canonical Bridge, Cross Chain Bridge, CEX and Stablecoin Wrapper categories, whole-word wrapped, staked, restaked or bridged names, and WBTC. These are poor launch-research headlines; their model values stay in the full ranking. A target label is not proof of eligibility.</p></li>
-<li><h3>Explore without rewriting the model.</h3><p>Sandbox defaults equal the calibrated model. Sliders are exploratory: they re-rank all pre-token rows locally and never change board.json. Model rank remains visible for comparison. Pins and sandbox presets travel with the view link.</p></li>
+<li><h3>Record-based pool.</h3><p id="pool-explanation"></p></li>
+<li><h3>Token sample.</h3><p id="sample-explanation"></p></li>
+<li><h3>Shrink thin samples.</h3><p>exp((n × ln(local median) + 5 × ln(global median)) / (n + 5)), clamped .02–3×; no sample → global median.</p></li>
+<li><h3>Momentum and age.</h3><p>Momentum = 1 + clamp(7d%, −30, 50) / 100 × .5; missing → 0. Age = 1 + clamp(listing days, 0, 1095) / 1095 × .15; missing → no premium. Age means tracking history.</p></li>
+<li><h3>Farm targets.</h3><p>Bridge/CEX/wrapper categories, wrapped/staked/restaked/bridged names and WBTC are set aside, still model-ranked. Target ≠ eligibility.</p></li>
+<li><h3>Sandbox.</h3><p>Sliders preview ranks; board stays fixed. Links keep presets.</p></li>
 </ol>
-</div><div class="category-panel"><div class="category-panel-title"><h3>Category calibration</h3><span>n = positive MCAP / TVL sample</span></div><div class="category-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col" class="numeric">n</th><th scope="col" class="numeric">Median</th><th scope="col" class="numeric">Shrunk ×</th></tr></thead><tbody id="category-multiples"></tbody></table></div><p>Unsampled categories use the global anchor; “—” means no local median.</p></div></div>
-<aside class="caveats"><span>READ BEFORE POSITIONING</span><p id="caveat-text"></p><p>Plans describe workflows to verify, not confirmed product availability or eligibility. Capital stays at risk; fee budgets are caps, not live quotes. Skip unavailable products or routes. Activity promises neither a launch nor an airdrop. No live prices, audits, regional restrictions, unlocks or revenue are included.</p></aside>
+</div><div class="category-panel"><div class="category-panel-title"><h3>Category calibration</h3><span>n = positive MCAP / TVL sample</span></div><div class="category-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col" class="numeric">n</th><th scope="col" class="numeric">Median</th><th scope="col" class="numeric">Shrunk ×</th></tr></thead><tbody id="category-multiples"></tbody></table></div><p>“—”: no median.</p></div></div>
+<aside class="caveats"><span>CAVEATS</span><p id="caveat-text"></p><p>Gas: per-tier planning estimates via the cheapest supported snapshot chain, not quotes. Allocation caps are ceilings within the capital envelope. Verify access. Capital at risk; no guaranteed launch or airdrop.</p></aside>
 </section>
 </main>
 <footer class="site-footer"><span>NIGHTWATCH <b>/</b> SIGNAL OVER SPECULATION.</span><span>Sealed data. Transparent assumptions. Your decision.</span></footer>

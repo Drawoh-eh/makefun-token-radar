@@ -73,10 +73,10 @@ const stats = [
 ['Global median', multiple(s.globalMedian), 'market cap / TVL anchor', 'accent'],
 ];
 byId('stats').innerHTML = stats.map(([label, value, note, type]) => `<div class="stat ${type}"><div class="stat-label">${label}</div><div class="stat-number">${value}</div><div class="stat-note">${note}</div></div>`).join('');
-byId('pool-explanation').textContent = `From ${s.scanned} protocols, ${s.pool} have both gecko_id and symbol null: they record no token. The pool-complete board ranks ${s.boardRows} of ${s.pool} by full-precision implied value. It covers ${s.watchlistCovered}/${s.watchlistTotal} watchlist slugs; wrapped, bridged and exchange-linked products may still appear outside the watchlist. ${s.liveRows} records with either token identifier have their own Live token tab, ranked by recorded market cap, with null caps last. ${s.liveWithMcap} have positive market caps; a missing cap is not zero. Shared token identifiers can repeat a market cap across protocol versions; live rows are not additive.`;
-byId('sample-explanation').textContent = `${s.tokenSample} protocols have both market cap > 0 and TVL > 0. Their median market-cap-to-TVL ratio is ${s.globalMedian.toFixed(6)}×. An even-count median averages the two middle values. Negative, zero or missing market caps are excluded. The sample calibrates the model; its protocols do not automatically enter the board.`;
+byId('pool-explanation').textContent = `${s.pool}/${s.scanned} records: token IDs null; all ranked, watchlist ${s.watchlistCovered}/${s.watchlistTotal}. Live: ${s.liveRows}, positive caps ${s.liveWithMcap}; nulls last. Caps not additive.`;
+byId('sample-explanation').textContent = `${s.tokenSample} positive-cap/TVL peers: median ${s.globalMedian.toFixed(6)}×. Even median: mean of middle pair.`;
 byId('category-multiples').innerHTML = data.categoryMultiples.map(c => `<tr><td>${escapeHtml(c.category)}</td><td class="numeric">${c.n}</td><td class="numeric">${c.median === null ? '—' : multiple(c.median)}</td><td class="numeric">${multiple(c.multiple)}</td></tr>`).join('');
-byId('caveat-text').textContent = `Frozen as of ${data.asOf}; source: the sealed DefiLlama snapshot. “Records no token” is a database condition, not proof that a token does not trade. Implied value is this model's claim, not a prediction, target, launch probability, valuation of an actual token, or a claim made by make.fun. TVL can include wrapped or overlapping assets. Market cap / TVL is not FDV / TVL. Ranking uses unrounded estimates; dollars are rounded once, and exact ties break by slug.`;
+byId('caveat-text').textContent = `DefiLlama ${data.asOf}. No token recorded ≠ none trading. Model ≠ forecast/make.fun claim. TVL overlaps; MCAP ≠ FDV. Rank unrounded; dollars round once; ties by slug.`;
 }
 const searchText = new Map(allRows.map(r => [r.slug, [r.name, r.slug, r.symbol, r.category, ...r.chains].join(' ').toLocaleLowerCase('en-US')]));
 function filteredRows() {
@@ -149,12 +149,18 @@ byId('sort-label').textContent = sortNames[state.sort] + (state.direction === 1 
 syncViewUrl();
 }
 const highlightCosts = text => escapeHtml(text).replace(/\$[\d,]+(?:[–-]\$?[\d,]+)?/g, '<span class="cost">$&</span>').replace(/\b\d+[ -](?:days?|weeks?|months?)\b/g, '<span class="horizon">$&</span>');
+function farmChips(r){
+let n=s=>s.replaceAll(',','').match(/\d+/g).map(Number),v=c=>+byId('gas-tiers').content.split(';').find(s=>s.split('|').includes(c))?.split('|')[0]||1,c=[...r.chains].sort((a,b)=>v(a)-v(b))[0]||'Unreported',g=v(c),b=Math.floor(n(r.fee_budget)[1]/g),t=[0,0,0,0,0,0];
+for(let i of [5,1,2,3]){let k=i===5||i===3?1:2;t[i]=b>=k?k:0;b-=t[i]}
+return [r.farm_steps.map((s,i)=>{let p=+(s.match(/\b(?:at most|allocate|supply|deposit|stake|cap|place|commit|deploy|use|mint|buy|wrap|bridge|transfer)\b.{0,24}?([\d.]+)%|([\d.]+)% of (?:capital|the receipt|the index)/i)?.slice(1).find(Boolean)||[0,10,25,20][i]),w=[...s.matchAll(/(\d+)[ -](day|week|month)/g)].map(m=>m[1]*({day:1,week:7,month:30}[m[2]]));return [i===5?'test exit '+s.match(/\$[\d,]+–\$[\d,]+/)[0]:i%4?'≤'+p+'% · '+n(r.starting_capital).map(x=>dollar(x*p/100)).join('–'):'deploy $0',t[i]?'est. gas ~$'+(t[i]*g).toFixed(2)+' · '+t[i]+' tx · '+c:'gas $0 · '+(i%4||i===5?'deferred (fee cap)':'off-chain'),'window '+(i%5?Math.max(...w):w[0])+'d'+(i===4?' · first review ≤'+(r.age_days<180?3:r.age_days<730?7:14)+'d':'')]}),(t.reduce((a,b)=>a+b)*g).toFixed(2),c];
+}
 function openProtocol(slug) {
 const row = allRows.find(r => r.slug === slug);
 if (!row) return;
 state.selected = slug;
 if (liveRanks.has(slug)) { openLiveProtocol(row); return; }
 byId('detail-rank').textContent = '#' + row.rank;
+const chips=farmChips(row);
 const category = escapeHtml(row.category ?? 'Uncategorized');
 const sampleNote = row.multiple_n ? `${row.multiple_n} token ${plural(row.multiple_n, 'peer')} · log-shrunk k=5` : 'No token peers · global fallback';
 const metric = (label, value, note) => `<div class="detail-metric"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`;
@@ -175,7 +181,7 @@ ${sandboxActive() ? `<p class="formula-line">Sandbox preview: ${dollar(sandboxVa
 <div class="value-attribution"><div class="attribution-heading">VALUE ATTRIBUTION <span>${escapeHtml(calibrationLabel)}</span></div><dl><div><dt>TVL × category anchor</dt><dd>${dollar(tvlAnchorValue)}</dd></div><div><dt>7d momentum adjustment</dt><dd class="${momentumAdjustment < 0 ? 'negative' : 'positive'}">${signedDollars(momentumAdjustment)}</dd></div><div><dt>Tracking-age premium</dt><dd class="positive">${signedDollars(ageAdjustment)}</dd></div><div class="attribution-total"><dt>Model-implied value</dt><dd>${dollar(row.implied_value_usd)}</dd></div></dl><p>${row.multiple_n ? (priorWeight * 100).toFixed(1) + '% global prior weight in log space.' : 'No local median; 100% global anchor.'} Uses full precision; displayed terms round independently.</p></div>
 <div class="detail-warning"><strong>${row.watchlist ? 'Watchlist ≠ eligibility.' : 'Model size ≠ launch likelihood.'}</strong> ${row.watchlist ? 'This slug meets the sealed watchlist rule; it is not a token or airdrop confirmation.' : 'The broad pool includes bridges, wrapped assets and exchange-linked products. Check the parent asset, issuer and actual token status before using this plan.'} ${row.multiple_n < 3 ? 'This category has thin local evidence; the global prior carries much of its multiple. ' : ''}Listed date is tracking history. TVL is not revenue, and the implied value does not estimate a circulating supply or your reward.</div>
 <button type="button" id="detail-method" class="text-button">Read calibration and caveats ↗</button></section>
-<section class="detail-farm"><div class="farm-heading"><h3>The field plan</h3><span>6 steps / 4-week review cycle</span></div><div class="budget-strip"><span>Starting capital <b>${row.starting_capital}</b></span><span>Total fee cap <b>${row.fee_budget}</b></span></div><ol class="farm-plan">${row.farm_steps.map(s => `<li>${highlightCosts(s)}</li>`).join('')}</ol></section></div>`;
+<section class="detail-farm"><div class="farm-heading"><h3>The field plan</h3><span>6 steps / 4-week review cycle</span></div><div class="budget-strip"><span>Starting capital <b>${row.starting_capital}</b></span><span>Total fee cap <b>${row.fee_budget}</b></span><span>Est. gas total <b>~$${chips[1]}</b> via ${escapeHtml(chips[2])} (fee cap ${row.fee_budget})</span></div><ol class="farm-plan">${row.farm_steps.map((s,i) => `<li>${highlightCosts(s)}<div class="step-chips">${chips[0][i].map(c=>`<span class="detail-tag">${escapeHtml(c)}</span>`).join('')}</div></li>`).join('')}</ol></section></div>`;
 byId('detail-method').addEventListener('click', () => { closeProtocol(); byId('methodology').scrollIntoView({ behavior: 'smooth' }); });
 byId('copy-link').textContent = 'Copy view link';
 if (!byId('protocol-detail').open) byId('protocol-detail').showModal();
